@@ -1,15 +1,38 @@
-# Markdown link case checker
+# LinkCase
 
-**Status:** Early-stage scaffold. The checker and tests are not yet in this repository.
+Catch capitalization mistakes in Markdown links before opening a pull request.
 
-## Why?
-A link to `docs/setup.md` can work on a case-insensitive filesystem even if Git tracks `docs/Setup.md`, then break on a case-sensitive system. Checking the spelling before a pull request can catch this documentation problem.
+A link to `docs/setup.md` can open on a case-insensitive computer even when Git tracks
+`docs/Setup.md`. LinkCase compares the link with Git’s spelling and prints a suggested fix.
 
-## Planned scope
-Compare local inline Markdown links and images with Git-tracked filenames, report unambiguous case mismatches, and leave files unchanged. External URLs, missing files, ambiguous matches, and reference-style links need careful handling.
+## Try it
 
-## Contributing
-A useful first step is to add the checker with tests for correct casing, mismatches, missing targets, and paths with fragments. Issues and pull requests are welcome.
+From the LinkCase folder, run these commands with Python 3.10+ and Git.
+Replace `/path/to/repo` with a local Git checkout.
 
-## License
-MIT. See LICENSE.
+```sh
+python3 -m unittest -v
+python3 linkcase.py /path/to/repo
+```
+
+Example output for `[Setup](docs/setup.md)` on line 1:
+
+```text
+README.md:1: docs/setup.md -> docs/Setup.md
+```
+
+LinkCase runs offline and leaves files unchanged. Exit codes are `0` for no
+mismatches, `1` for mismatches, and `2` for an error.
+
+## Scope and contributions
+
+This new prototype checks simple inline links and images in tracked UTF-8
+`.md` files. It skips external URLs, missing targets, and ambiguous matches.
+Reference-style links are outside the current scope.
+
+A good first contribution is to add a test for a `.markdown` file, then
+extend the file filter in `linkcase.py` to make it pass.
+
+[MIT license](LICENSE)
+
+Initial prototype, tests, and documentation were generated with ChatGPT assistance.
